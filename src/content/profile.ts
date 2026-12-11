@@ -11,13 +11,13 @@ export const profile: Profile = {
 		en: "Hi, I'm Julie",
 	},
 	title: {
-		fr: "Platform Engineer, avec une forte part de développement logiciel.",
-		en: "Platform Engineer with a strong software engineering focus.",
+		fr: "Ingénieure DevOps orientée Platform Engineering, avec une forte part de développement logiciel.",
+		en: "DevOps Engineer focused on Platform Engineering, with a strong software engineering side.",
 	},
 	intro: [
 		{
-			fr: "Je conçois et je développe les outils qui automatisent les processus techniques et qui facilitent le travail des équipes de développement.",
-			en: "I design and build the tools that automate technical processes and make development teams' work easier.",
+			fr: "Je conçois et je développe les outils qui automatisent les processus techniques et qui facilitent le travail des équipes de développement. Ces outils sont utilisés par une bonne partie de l'entreprise, des équipes de développement jusqu'à la production.",
+			en: "I design and build the tools that automate technical processes and make development teams' work easier. They are used across much of the company, from development teams all the way to production.",
 		},
 		{
 			fr: "Ma méthode : partir de l'existant, repérer ses limites, puis le rendre plus fiable, plus maintenable et plus simple à utiliser.",
@@ -54,8 +54,8 @@ export const capabilities: Capability[] = [
 			en: "End-to-end automation",
 		},
 		description: {
-			fr: "Je relie une application web, des pipelines Jenkins, des modules Python et un outil de ticketing, en définissant moi-même les interfaces, les formats de configuration, les contrats d'entrée/sortie et la gestion des erreurs.",
-			en: "I connect a web application, Jenkins pipelines, Python modules and a ticketing tool, and I define the interfaces, configuration formats, input/output contracts and error handling myself.",
+			fr: "Je relie une application web, des pipelines Jenkins, des modules Python et un outil de ticketing, en définissant moi-même les interfaces, les formats de configuration, les contrats d'entrée/sortie et la gestion des erreurs. Exemple : un processus de déploiement qui occupait une personne toute une journée se lance désormais seul ; la pipeline exécute les opérations, consigne les résultats et prévient les parties prenantes.",
+			en: "I connect a web application, Jenkins pipelines, Python modules and a ticketing tool, and I define the interfaces, configuration formats, input/output contracts and error handling myself. For example, a deployment process that used to take someone a full day of manual work now runs on its own: the pipeline carries out the operations, records the results and notifies the stakeholders.",
 		},
 	},
 	{
@@ -76,8 +76,8 @@ export const capabilities: Capability[] = [
 			en: "CI/CD and shared tooling",
 		},
 		description: {
-			fr: "Bibliothèques Jenkins communes, agents Docker éphémères, notifications Teams, étapes de validation humaine dans les pipelines d'infrastructure sensibles.",
-			en: "Shared Jenkins libraries, ephemeral Docker agents, Teams notifications, and human approval steps in sensitive infrastructure pipelines.",
+			fr: "Bibliothèques Jenkins communes, agents Docker éphémères, notifications Teams, et une étape de planification et de validation humaine dans une pipeline d'infrastructure critique.",
+			en: "Shared Jenkins libraries, ephemeral Docker agents, Teams notifications, and a planning and human approval step in a critical infrastructure pipeline.",
 		},
 	},
 	{
@@ -87,8 +87,19 @@ export const capabilities: Capability[] = [
 			en: "Multi-cloud abstraction",
 		},
 		description: {
-			fr: "Authentification et gestion des secrets rendues configurables ; un nouvel environnement s'ajoute avec deux fichiers de configuration (et, si besoin, un adaptateur).",
-			en: "Authentication and secret management made configurable: adding a new environment takes two configuration files (plus an adapter, when needed).",
+			fr: "Authentification, gestion des secrets et permissions rendues configurables ; un nouvel environnement s'ajoute avec deux fichiers de configuration (et, si besoin, un adaptateur).",
+			en: "Authentication, secret management and permissions made configurable: adding a new environment takes two configuration files (plus an adapter, when needed).",
+		},
+	},
+	{
+		id: "cloud",
+		title: {
+			fr: "Pratique du cloud",
+			en: "Hands-on cloud",
+		},
+		description: {
+			fr: "Principalement AWS, avec EC2 et IAM comme points forts, ainsi que S3, Secrets Manager, ECR, CloudFormation, EFS, SSM, VPC, Route 53, Lambda, CloudWatch et Bedrock ; plus ponctuellement OCI et Azure. De la configuration des ressources à leur intégration dans les outils et pipelines d'automatisation.",
+			en: "Mostly AWS, with EC2 and IAM as my strongest areas, plus S3, Secrets Manager, ECR, CloudFormation, EFS, SSM, VPC, Route 53, Lambda, CloudWatch and Bedrock; OCI and Azure more occasionally. From configuring resources to integrating them into automation tools and pipelines.",
 		},
 	},
 	{
@@ -128,7 +139,7 @@ export const learning: LearningItem[] = [
 		id: "aws",
 		emoji: "☁️",
 		text: {
-			fr: "Préparation d'une certification AWS CloudOps EngineerAssociate",
+			fr: "Préparation de la certification AWS CloudOps Engineer Associate",
 			en: "Preparing for an AWS CloudOps Engineer Associate certification",
 		},
 	},

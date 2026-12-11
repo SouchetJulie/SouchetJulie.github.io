@@ -1,4 +1,10 @@
-import type { Pattern, Stage } from "./types.ts";
+import type { Localized, Pattern, Stage } from "./types.ts";
+
+/** Period shared by every stage of the current permanent position. */
+const permanentRole: Localized = {
+	fr: "EasyVista · CDI depuis sept. 2023 · DevOps Engineer depuis fin 2025",
+	en: "EasyVista · Permanent role since Sept. 2023 · DevOps Engineer since late 2025",
+};
 
 /**
  * Career, presented as a CI pipeline: each stage is a chapter.
@@ -13,18 +19,26 @@ export const stages: Stage[] = [
 			fr: "Formation",
 			en: "Education",
 		},
+		period: {
+			fr: "2011 – 2023",
+			en: "2011 – 2023",
+		},
 		summary: {
-			fr: "Licence informatique, titre professionnel de développeuse obtenu chez Simplon, et un stage chez Schneider Electric.",
-			en: "A bachelor's degree in computer science, a professional developer certification from Simplon, and an internship at Schneider Electric.",
+			fr: "Un mastère (Bac+5) en ingénierie web et mobile, suivi en alternance, après un titre professionnel de développeuse chez Simplon et une licence informatique.",
+			en: "A master's degree in web and mobile engineering, earned as a work-study student, after a professional developer certification from Simplon and a bachelor's degree in computer science.",
 		},
 		highlights: [
 			{
-				fr: "Projets de formation chez Simplon.",
-				en: "Training projects at Simplon.",
+				fr: "Mastère Ingénierie Web et Mobile, niveau Bac+5, à l'Institut de l'Internet et du Multimédia (2021 – 2023), en alternance chez EasyVista.",
+				en: "Master's degree in Web and Mobile Engineering (five-year post-secondary level) at the Institut de l'Internet et du Multimédia (2021 – 2023), as a work-study student at EasyVista.",
 			},
 			{
-				fr: "Stage chez Schneider Electric.",
-				en: "Internship at Schneider Electric.",
+				fr: "Titre professionnel Développeur Web & Mobile, niveau Bac+2, chez Simplon (2020 – 2021), avec ses projets de formation et un stage chez Schneider Electric.",
+				en: "Web & Mobile Developer professional certification (two-year post-secondary level) at Simplon (2020 – 2021), with its training projects and an internship at Schneider Electric.",
+			},
+			{
+				fr: "Licence informatique (2011 – 2014).",
+				en: "Bachelor's degree in computer science (2011 – 2014).",
 			},
 		],
 		stack: ["JavaScript", "HTML / CSS", "React", "Node.js"],
@@ -34,12 +48,16 @@ export const stages: Stage[] = [
 		label: "build",
 		status: "success",
 		title: {
-			fr: "Application TypeScript / React / Node.js",
-			en: "TypeScript / React / Node.js application",
+			fr: "Plateforme interne de R&D, en TypeScript / React / Node.js",
+			en: "Internal R&D platform, in TypeScript / React / Node.js",
+		},
+		period: {
+			fr: "EasyVista · Développeuse Fullstack en alternance · sept. 2021 – août 2023",
+			en: "EasyVista · Full-stack developer, work-study · Sept. 2021 – Aug. 2023",
 		},
 		summary: {
-			fr: "Reprise d'une application existante en alternance, d'abord encadrée par mon tuteur, puis en totale autonomie.",
-			en: "Took over an existing application as a work-study student, first under my mentor's supervision, then fully on my own.",
+			fr: "Reprise de la plateforme interne de R&D déjà existante : d'abord encadrée par mon tuteur, puis en totale autonomie, en tant que principale développeuse.",
+			en: "Took over the existing internal R&D platform: first under my mentor's supervision, then fully on my own, as its main developer.",
 		},
 		highlights: [
 			{
@@ -59,7 +77,7 @@ export const stages: Stage[] = [
 				en: "Designed and implemented the CI/CD pipeline.",
 			},
 		],
-		stack: ["TypeScript", "React", "Node.js", "CI/CD"],
+		stack: ["TypeScript", "React", "Node.js", "Jenkins", "GitHub Actions"],
 	},
 	{
 		id: "jenkins",
@@ -69,6 +87,7 @@ export const stages: Stage[] = [
 			fr: "Modernisation de Jenkins",
 			en: "Jenkins modernisation",
 		},
+		period: permanentRole,
 		summary: {
 			fr: "Contribution à la mise en place d'un Jenkins moderne, avec des outils partagés encore largement utilisés aujourd'hui, et réutilisés au-delà de leur périmètre initial.",
 			en: "Helped build a modern Jenkins setup, with shared tools that are still widely used today, and have been reused well beyond their original scope.",
@@ -101,6 +120,7 @@ export const stages: Stage[] = [
 			fr: "Provisioning de VM en self-service",
 			en: "Self-service VM provisioning",
 		},
+		period: permanentRole,
 		summary: {
 			fr: "Des scripts Python legacy transformés en une chaîne d'automatisation complète, de l'interface utilisateur jusqu'au retour du résultat dans le ticket.",
 			en: "Legacy Python scripts turned into a complete automation chain, from the user interface all the way to the result posted back on the ticket.",
@@ -133,6 +153,7 @@ export const stages: Stage[] = [
 			fr: "Passage au multi-cloud",
 			en: "Moving to multi-cloud",
 		},
+		period: permanentRole,
 		summary: {
 			fr: "Lors du passage d'une infrastructure mono-cloud à une architecture multi-cloud, j'ai adapté mes pipelines pour qu'elles dépendent le moins possible du fournisseur.",
 			en: "When the infrastructure moved from a single cloud to a multi-cloud setup, I adapted my pipelines to depend as little as possible on the provider.",
@@ -143,15 +164,19 @@ export const stages: Stage[] = [
 				en: "Dynamic, configurable authentication.",
 			},
 			{
-				fr: "Gestion des secrets adaptée à chaque environnement.",
-				en: "Secret management adapted to each environment.",
+				fr: "Gestion des secrets et des permissions adaptée à chaque environnement, de façon transverse aux applications, pipelines et scripts.",
+				en: "Secret and permission management adapted to each environment, consistently across applications, pipelines and scripts.",
+			},
+			{
+				fr: "Principalement sur AWS, avec aussi OCI et Azure.",
+				en: "Mostly on AWS, with OCI and Azure as well.",
 			},
 			{
 				fr: "Un nouvel environnement = deux fichiers de configuration, plus un adaptateur si besoin.",
 				en: "A new environment = two configuration files, plus an adapter if needed.",
 			},
 		],
-		stack: ["Terraform", "Terragrunt", "Jenkins", "Python"],
+		stack: ["AWS", "OCI", "Azure", "Jenkins", "Python"],
 	},
 	{
 		id: "team",
@@ -161,6 +186,7 @@ export const stages: Stage[] = [
 			fr: "Pratiques d'équipe et DX",
 			en: "Team practices and DX",
 		},
+		period: permanentRole,
 		summary: {
 			fr: "Sans rôle officiel, j'ai fait évoluer les habitudes de l'équipe par des outils et des initiatives concrètes.",
 			en: "Without any formal role, I changed how the team works through concrete tools and initiatives.",
@@ -175,8 +201,8 @@ export const stages: Stage[] = [
 				en: "GitHub workflows and rules, plus small tools that make developers' daily work easier.",
 			},
 			{
-				fr: "Refactoring spontané d'une pipeline de déploiement de Docker Compose vers ArgoCD, avec des builds plus rapides.",
-				en: "Refactored, on my own initiative, a deployment pipeline going from Docker Compose to ArgoCD, with faster builds.",
+				fr: "Refactoring spontané d'une pipeline qui déploie des applications, de Docker Compose jusqu'à leur mise à disposition dans ArgoCD : plus configurable, migrée vers le nouveau Jenkins, et un build passé de plus d'une heure à environ 15 minutes.",
+				en: "Refactored, on my own initiative, a pipeline that deploys applications from Docker Compose through to their release in ArgoCD: more configurable, moved to the new Jenkins, and its build time cut from over an hour to about 15 minutes.",
 			},
 			{
 				fr: "Chaque outil livré avec son contexte, sa documentation, ses tests et une demande de retours.",

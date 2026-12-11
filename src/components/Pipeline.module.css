@@ -64,18 +64,33 @@
 	--color: var(--running);
 }
 
-/* Connector line between two consecutive stages. */
-.stage:not(:first-child)::before {
+/*
+ * Connector line between two consecutive stages, drawn as two halves: each
+ * stage draws from its own edge to its circle, so the line stops at the
+ * circle whatever the width of each stage (which depends on its label).
+ */
+.stage:not(:first-child)::before,
+.stage:not(:last-child)::after {
 	content: "";
 	position: absolute;
-	top: calc(0.5rem + 1.125rem);
-	right: calc(50% + 1.125rem);
-	width: calc(100% - 2.25rem);
+	top: calc(0.5rem + 1.125rem - 1px);
 	height: 2px;
 	background: var(--border);
 }
 
+.stage:not(:first-child)::before {
+	left: 0;
+	right: calc(50% + 1.125rem);
+}
+
+.stage:not(:last-child)::after {
+	left: calc(50% + 1.125rem);
+	right: 0;
+}
+
 .icon {
+	position: relative;
+	z-index: 1;
 	display: grid;
 	place-items: center;
 	width: 2.25rem;

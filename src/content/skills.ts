@@ -5,42 +5,46 @@ import type { SkillTier } from "./types.ts";
  */
 export const skillTiers: SkillTier[] = [
 	{
-		id: "daily",
+		id: "proficient",
 		level: {
-			fr: "Pratique quotidienne",
-			en: "Daily practice",
+			fr: "Autonome",
+			en: "Self-sufficient",
 		},
 		skills: [
 			"Python",
-			"Jenkins (Groovy, shared libraries)",
+			"TypeScript / JavaScript",
+			"React",
+			"Node.js",
+			"Shell / Bash",
 			"Git",
-			"CI/CD",
-			"Docker",
-			"Terraform / Terragrunt",
 			{ fr: "Documentation technique", en: "Technical writing" },
 		],
 	},
 	{
 		id: "hands-on",
 		level: {
-			fr: "Expérience concrète",
-			en: "Hands-on experience",
+			fr: "Bonne maîtrise",
+			en: "Solid experience",
 		},
 		skills: [
-			"TypeScript / JavaScript",
-			"React",
-			"Node.js",
+			"Jenkins (Groovy, shared libraries)",
+			"GitHub Actions",
+			"Docker",
 			"Docker Compose",
-			"GitHub (workflows, rulesets)",
+			"Terraform / Terragrunt",
+			"AWS (EC2, IAM, S3, Secrets Manager, ECR, CloudFormation…)",
+			"SQL",
 		],
 	},
 	{
 		id: "familiar",
 		level: {
-			fr: "Familiarité",
+			fr: "Notions et usage ponctuel",
 			en: "Familiar with",
 		},
 		skills: [
+			"OCI",
+			"Azure",
 			"Kubernetes",
 			"Helm",
 			"ArgoCD / GitOps",
