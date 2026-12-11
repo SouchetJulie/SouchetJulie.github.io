@@ -1,11 +1,10 @@
-import photo from "../../public/avatar.jpg";
 import type { Capability, LearningItem, Profile, Seeking } from "./types.ts";
 
 export const siteUrl = "https://juliesouchet.online/";
 
 export const profile: Profile = {
 	name: "Julie Souchet",
-	photo,
+	photo: "/avatar.jpg",
 	initials: "JS",
 	greeting: {
 		fr: "Bonjour, je suis Julie",
