@@ -1,5 +1,7 @@
 # souchetjulie.github.io
 
+[![CI/CD](https://github.com/SouchetJulie/SouchetJulie.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/SouchetJulie/SouchetJulie.github.io/actions/workflows/ci.yml)
+
 My portfolio: a static single-page app, bilingual (French / English), deployed to GitHub Pages.
 
 The career section is drawn as a CI pipeline. Each chapter of my career is a stage you can open to read the details.
