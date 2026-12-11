@@ -1,0 +1,164 @@
+import photo from "../../public/avatar.jpg";
+import type { Capability, LearningItem, Profile, Seeking } from "./types.ts";
+
+/** Public URL of this site. Switch to https://juliesouchet.online/ once the domain points here. */
+export const siteUrl = "https://souchetjulie.github.io/";
+
+export const profile: Profile = {
+	name: "Julie Souchet",
+	photo,
+	initials: "JS",
+	greeting: {
+		fr: "Bonjour, je suis Julie",
+		en: "Hi, I'm Julie",
+	},
+	title: {
+		fr: "Platform Engineer, avec une forte part de développement logiciel.",
+		en: "Platform Engineer with a strong software engineering focus.",
+	},
+	intro: [
+		{
+			fr: "Je conçois et je développe les outils qui automatisent les processus techniques et qui facilitent le travail des équipes de développement.",
+			en: "I design and build the tools that automate technical processes and make development teams' work easier.",
+		},
+		{
+			fr: "Ma méthode : partir de l'existant, repérer ses limites, puis le rendre plus fiable, plus maintenable et plus simple à utiliser.",
+			en: "My approach: start from what already exists, find where it falls short, then make it more reliable, easier to maintain and simpler to use.",
+		},
+	],
+	motto: {
+		fr: "C'est pénible à faire à la main ? Automatisons ça.",
+		en: "Tedious to do by hand? Let's automate it.",
+	},
+	links: [
+		{
+			id: "linkedin",
+			label: { fr: "LinkedIn", en: "LinkedIn" },
+			href: "https://www.linkedin.com/in/julie-souchet-33baa81b2/",
+			display: "julie-souchet",
+			emoji: "🔗",
+		},
+		{
+			id: "github",
+			label: { fr: "GitHub", en: "GitHub" },
+			href: "https://github.com/SouchetJulie",
+			display: "SouchetJulie",
+			emoji: "😺",
+		},
+	],
+};
+
+export const capabilities: Capability[] = [
+	{
+		id: "end-to-end",
+		title: {
+			fr: "Automatisation de bout en bout",
+			en: "End-to-end automation",
+		},
+		description: {
+			fr: "Je relie une application web, des pipelines Jenkins, des modules Python et un outil de ticketing, en définissant moi-même les interfaces, les formats de configuration, les contrats d'entrée/sortie et la gestion des erreurs.",
+			en: "I connect a web application, Jenkins pipelines, Python modules and a ticketing tool, and I define the interfaces, configuration formats, input/output contracts and error handling myself.",
+		},
+	},
+	{
+		id: "self-service",
+		title: {
+			fr: "Plateformes self-service",
+			en: "Self-service platforms",
+		},
+		description: {
+			fr: "Des utilisateurs internes déclenchent eux-mêmes le provisioning de machines virtuelles, et les résultats remontent automatiquement dans leurs tickets.",
+			en: "Internal users provision virtual machines on their own, and the results are reported back to their tickets automatically.",
+		},
+	},
+	{
+		id: "shared-tooling",
+		title: {
+			fr: "CI/CD et outillage partagé",
+			en: "CI/CD and shared tooling",
+		},
+		description: {
+			fr: "Bibliothèques Jenkins communes, agents Docker éphémères, notifications Teams, étapes de validation humaine dans les pipelines d'infrastructure sensibles.",
+			en: "Shared Jenkins libraries, ephemeral Docker agents, Teams notifications, and human approval steps in sensitive infrastructure pipelines.",
+		},
+	},
+	{
+		id: "multi-cloud",
+		title: {
+			fr: "Abstraction multi-cloud",
+			en: "Multi-cloud abstraction",
+		},
+		description: {
+			fr: "Authentification et gestion des secrets rendues configurables ; un nouvel environnement s'ajoute avec deux fichiers de configuration (et, si besoin, un adaptateur).",
+			en: "Authentication and secret management made configurable: adding a new environment takes two configuration files (plus an adapter, when needed).",
+		},
+	},
+	{
+		id: "legacy",
+		title: {
+			fr: "Modernisation de code legacy",
+			en: "Legacy code modernisation",
+		},
+		description: {
+			fr: "Des scripts Python historiques réécrits sous forme de modules configurables et testables.",
+			en: "Legacy Python scripts rewritten as configurable, testable modules.",
+		},
+	},
+	{
+		id: "dx",
+		title: {
+			fr: "Developer Experience",
+			en: "Developer Experience",
+		},
+		description: {
+			fr: "Paramètres dynamiques, retours lisibles, documentation complète, et promotion de la revue de code jusqu'à ce qu'elle devienne un réflexe dans l'équipe.",
+			en: "Dynamic parameters, readable feedback, thorough documentation, and advocating code review until it became second nature for the team.",
+		},
+	},
+];
+
+export const learning: LearningItem[] = [
+	{
+		id: "python",
+		emoji: "🐍",
+		text: {
+			fr: "Python avancé : typage, architecture, tests, packaging",
+			en: "Advanced Python: typing, architecture, testing, packaging",
+		},
+	},
+	{
+		id: "aws",
+		emoji: "☁️",
+		text: {
+			fr: "Préparation d'une certification AWS CloudOps EngineerAssociate",
+			en: "Preparing for an AWS CloudOps Engineer Associate certification",
+		},
+	},
+	{
+		id: "kubernetes",
+		emoji: "☸️",
+		text: {
+			fr: "Pratique de Kubernetes et Helm",
+			en: "Hands-on practice with Kubernetes and Helm",
+		},
+	},
+	{
+		id: "github-actions",
+		emoji: "⚙️",
+		text: {
+			fr: "GitHub Actions, en complément de Jenkins (ce site en est l'exemple)",
+			en: "GitHub Actions, alongside Jenkins (this very site is an example)",
+		},
+	},
+];
+
+export const seeking: Seeking = {
+	roles: {
+		fr: "Un poste de Platform Engineer, DevOps Engineer orientée tooling ou Developer Experience Engineer, où l'essentiel du temps passe dans la conception et le développement d'outils, avec un support limité et organisé.",
+		en: "A Platform Engineer, tooling-focused DevOps Engineer or Developer Experience Engineer role, where most of the time goes into designing and building tools, with limited and well-organised support duties.",
+	},
+	conditions: {
+		fr: "Full remote de préférence.",
+		en: "Fully remote preferred.",
+	},
+};

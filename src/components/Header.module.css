@@ -1,0 +1,79 @@
+.header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	background: color-mix(in srgb, var(--bg) 85%, transparent);
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid var(--border);
+}
+
+.inner {
+	max-width: var(--content-width);
+	margin-inline: auto;
+	padding: 0.75rem var(--space);
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+}
+
+.skip {
+	position: absolute;
+	left: 1rem;
+	top: -3rem;
+	padding: 0.5rem 1rem;
+	background: var(--accent-strong);
+	color: var(--on-accent);
+	border-radius: var(--radius-small);
+}
+
+.skip:focus {
+	top: 0.75rem;
+}
+
+.logo {
+	font-family: var(--font-mono);
+	font-weight: 700;
+	color: var(--text);
+	text-decoration: none;
+}
+
+.nav {
+	display: flex;
+	gap: 1.25rem;
+	margin-left: auto;
+}
+
+.nav a {
+	color: var(--muted);
+	text-decoration: none;
+	font-size: 0.95rem;
+}
+
+.nav a:hover {
+	color: var(--text);
+}
+
+.lang {
+	font: inherit;
+	font-size: 0.9rem;
+	color: var(--text);
+	background: var(--surface-2);
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	padding: 0.3rem 0.9rem;
+	cursor: pointer;
+}
+
+.lang:hover {
+	border-color: var(--accent);
+}
+
+@media (max-width: 40rem) {
+	.nav {
+		display: none;
+	}
+
+	.lang {
+		margin-left: auto;
+	}
+}

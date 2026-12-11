@@ -1,0 +1,55 @@
+name: Sync profile README
+
+# Regenerates the README of github.com/SouchetJulie from the site content,
+# and pushes it only when something actually changed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/**"
+      - "src/readme/**"
+      - "scripts/generate-readme.ts"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      # Fine-grained token limited to SouchetJulie/SouchetJulie, "Contents: read and write".
+      PROFILE_REPO_TOKEN: ${{ secrets.PROFILE_REPO_TOKEN }}
+    steps:
+      - name: Skip when the token is missing
+        if: env.PROFILE_REPO_TOKEN == ''
+        run: echo "::warning::PROFILE_REPO_TOKEN is not set, skipping the profile README sync."
+
+      - uses: actions/checkout@v7
+        if: env.PROFILE_REPO_TOKEN != ''
+
+      - uses: actions/setup-node@v7
+        if: env.PROFILE_REPO_TOKEN != ''
+        with:
+          node-version-file: .nvmrc
+
+      - uses: actions/checkout@v7
+        if: env.PROFILE_REPO_TOKEN != ''
+        with:
+          repository: SouchetJulie/SouchetJulie
+          token: ${{ env.PROFILE_REPO_TOKEN }}
+          path: profile
+
+      - name: Generate and push the README
+        if: env.PROFILE_REPO_TOKEN != ''
+        run: |
+          node scripts/generate-readme.ts --out profile/README.md
+          cd profile
+          if git diff --quiet; then
+            echo "Profile README already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "docs: sync README from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push

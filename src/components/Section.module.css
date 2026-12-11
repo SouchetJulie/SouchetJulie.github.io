@@ -1,0 +1,24 @@
+.section {
+	padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.title {
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	margin-bottom: 0.5rem;
+}
+
+.title::before {
+	content: "## ";
+	font-family: var(--font-mono);
+	color: var(--accent);
+	font-weight: 400;
+}
+
+.intro {
+	color: var(--muted);
+	margin-bottom: 1.5rem;
+}
+
+.title + :not(.intro) {
+	margin-top: 1.5rem;
+}

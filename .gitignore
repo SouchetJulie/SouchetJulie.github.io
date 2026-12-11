@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+*.local
+.DS_Store
+# Lighthouse temp dirs created by Chrome under WSL
+/C:*
