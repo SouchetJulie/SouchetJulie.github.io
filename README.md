@@ -56,9 +56,3 @@ pnpm lhci               # Lighthouse, against dist/
 ```
 
 The first end-to-end run needs a browser: `pnpm exec playwright install chromium`.
-
-## Setup notes
-
-- **Pages:** in the repository settings, _Pages → Source_ must be set to **GitHub Actions**.
-- **Profile README sync:** create a fine-grained token restricted to `SouchetJulie/SouchetJulie` with _Contents: read and write_, and save it as the `PROFILE_REPO_TOKEN` secret. Without it, the workflow skips the sync with a warning.
-- **Custom domain:** set it in _Pages → Custom domain_, then update `siteUrl` in [`src/content/profile.ts`](src/content/profile.ts).

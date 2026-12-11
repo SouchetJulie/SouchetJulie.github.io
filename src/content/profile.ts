@@ -1,8 +1,7 @@
 import photo from "../../public/avatar.jpg";
 import type { Capability, LearningItem, Profile, Seeking } from "./types.ts";
 
-/** Public URL of this site. Switch to https://juliesouchet.online/ once the domain points here. */
-export const siteUrl = "https://souchetjulie.github.io/";
+export const siteUrl = "https://juliesouchet.online/";
 
 export const profile: Profile = {
 	name: "Julie Souchet",
