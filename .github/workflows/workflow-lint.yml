@@ -5,9 +5,7 @@ name: Workflow lint & security
 on:
   push:
     branches: [main]
-    paths: [".github/**"]
   pull_request:
-    paths: [".github/**"]
   workflow_dispatch:
 
 permissions: {}
