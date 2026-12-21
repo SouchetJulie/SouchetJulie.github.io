@@ -25,6 +25,7 @@ export function Header() {
 					<a href="#about">{t(ui.nav.about)}</a>
 					<a href="#career">{t(ui.nav.career)}</a>
 					<a href="#skills">{t(ui.nav.skills)}</a>
+					<a href="#projects">{t(ui.nav.projects)}</a>
 					<a href="#contact">{t(ui.nav.contact)}</a>
 				</nav>
 				<button

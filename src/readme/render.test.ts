@@ -34,6 +34,15 @@ describe("renderReadme", () => {
 		}
 	});
 
+	it("lists every side project with its status", () => {
+		const readme = renderReadme("en");
+		expect(readme).toContain("## 🧪 Side projects");
+		expect(readme).toContain("- **nyw** · *in development* — ");
+		expect(readme).toContain(
+			"- **Terraform plan risk analysis** · *design* — ",
+		);
+	});
+
 	it("is a valid markdown table for skills", () => {
 		const rows = renderReadme("en")
 			.split("\n")

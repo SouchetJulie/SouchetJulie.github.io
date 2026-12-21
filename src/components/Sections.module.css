@@ -132,6 +132,57 @@
 	}
 }
 
+/* --- Projects --------------------------------------------------------- */
+
+.projectHeader {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.status {
+	--status-color: var(--success);
+
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	padding: 0.1rem 0.55rem;
+	border: 1px solid var(--status-color);
+	border-radius: var(--radius-small);
+	color: var(--status-color);
+	white-space: nowrap;
+}
+
+.status[data-status="in-progress"] {
+	--status-color: var(--running);
+}
+
+.status[data-status="design"] {
+	--status-color: var(--accent);
+}
+
+.stack {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem 0.9rem;
+	font-family: var(--font-mono);
+	font-size: 0.82rem;
+	color: var(--muted);
+}
+
+.projectLink {
+	justify-self: start;
+	font-weight: 500;
+}
+
+.projectPrivate {
+	color: var(--muted);
+	font-size: 0.9rem;
+	font-style: italic;
+}
+
 /* --- Now / seeking ----------------------------------------------------- */
 
 .now {
