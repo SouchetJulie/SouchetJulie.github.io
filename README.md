@@ -23,7 +23,7 @@ The career section is drawn as a CI pipeline. Each chapter of my career is a sta
 | CI/CD                      | GitHub Actions, deployed to GitHub Pages                                                                           |
 | Workflow security          | zizmor, actionlint, actions pinned by commit SHA                                                                   |
 | Code scanning              | CodeQL (JavaScript/TypeScript and Actions)                                                                         |
-| Supply chain               | Dependabot with cooldown, dependency review, pnpm release age, OpenSSF Scorecard, signed build provenance and SBOM |
+| Supply chain               | Dependabot with cooldown (minor and patch updates auto-merged once checks pass), dependency review, pnpm release age, OpenSSF Scorecard, signed build provenance and SBOM |
 
 ## Content is data
 
