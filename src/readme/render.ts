@@ -5,14 +5,17 @@ import {
 	seeking,
 	siteUrl,
 } from "../content/profile.ts";
+import { projects } from "../content/projects.ts";
 import { skillTiers } from "../content/skills.ts";
 import type { Lang, Localized } from "../content/types.ts";
+import { ui } from "../i18n/ui.ts";
 
 const headings = {
 	whatIDo: { fr: "🛠️ Ce que je fais", en: "🛠️ What I do" },
 	toolbox: { fr: "🧰 Boîte à outils", en: "🧰 Toolbox" },
 	level: { fr: "Niveau", en: "Level" },
 	technologies: { fr: "Technologies", en: "Technologies" },
+	projects: { fr: "🧪 Projets perso", en: "🧪 Side projects" },
 	learning: { fr: "📈 En ce moment", en: "📈 Currently learning" },
 	seeking: { fr: "🎯 Ce que je recherche", en: "🎯 What I'm looking for" },
 	findMe: { fr: "🔗 Me retrouver", en: "🔗 Find me" },
@@ -66,6 +69,13 @@ export function renderReadme(lang: Lang): string {
 		"| --- | --- |",
 		...skillTiers.map(
 			(tier) => `| **${t(tier.level)}** | ${tier.skills.map(t).join(" · ")} |`,
+		),
+		"",
+		`## ${t(headings.projects)}`,
+		"",
+		...projects.map(
+			(p) =>
+				`- **${t(p.name)}** · *${t(ui.projects.status[p.status])}* — ${t(p.description)}`,
 		),
 		"",
 		`## ${t(headings.learning)}`,

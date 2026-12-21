@@ -5,6 +5,7 @@ import {
 	profile,
 	seeking,
 } from "../content/profile.ts";
+import { projects } from "../content/projects.ts";
 import { skillTiers } from "../content/skills.ts";
 import { useLang } from "../i18n/LangContext.tsx";
 import { ui } from "../i18n/ui.ts";
@@ -62,6 +63,38 @@ export function Skills() {
 				</div>
 			))}
 		</div>
+	);
+}
+
+export function Projects() {
+	const { t } = useLang();
+	return (
+		<ul className={styles.grid}>
+			{projects.map((project) => (
+				<li key={project.id} className={styles.card}>
+					<div className={styles.projectHeader}>
+						<h3 className={styles.cardTitle}>{t(project.name)}</h3>
+						<span className={styles.status} data-status={project.status}>
+							{t(ui.projects.status[project.status])}
+						</span>
+					</div>
+					<p className={styles.cardText}>{t(project.description)}</p>
+					<ul className={styles.stack}>
+						{project.stack.map((tech) => (
+							<li key={tech}>{tech}</li>
+						))}
+					</ul>
+					{project.href ? (
+						<a className={styles.projectLink} href={project.href}>
+							{t(ui.projects.source)}
+							<span className="visually-hidden"> ({t(project.name)})</span>
+						</a>
+					) : (
+						<p className={styles.projectPrivate}>{t(ui.projects.private)}</p>
+					)}
+				</li>
+			))}
+		</ul>
 	);
 }
 

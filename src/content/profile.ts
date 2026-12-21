@@ -124,6 +124,17 @@ export const capabilities: Capability[] = [
 			en: "Dynamic parameters, readable feedback, thorough documentation, and advocating code review until it became second nature for the team.",
 		},
 	},
+	{
+		id: "agentic",
+		title: {
+			fr: "Agentic engineering",
+			en: "Agentic engineering",
+		},
+		description: {
+			fr: "Je développe avec des agents de code (Claude Code) dans un cadre que j'ai conçu : règles et verrous, bac à sable, agents spécialisés, mémoire de projet. Je cadre, je découpe, je relis chaque changement : l'agent accélère, la conception et la qualité restent les miennes.",
+			en: "I build software with coding agents (Claude Code) inside a framework I designed: rules and guardrails, a sandbox, specialised agents and project memory. I scope the work, break it down and review every change: the agent speeds things up, while design and quality stay mine.",
+		},
+	},
 ];
 
 export const learning: LearningItem[] = [

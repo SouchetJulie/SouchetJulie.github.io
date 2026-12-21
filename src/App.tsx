@@ -8,6 +8,7 @@ import {
 	Contact,
 	Now,
 	Patterns,
+	Projects,
 	Skills,
 } from "./components/Sections.tsx";
 import { useLang } from "./i18n/LangContext.tsx";
@@ -40,6 +41,9 @@ export function App() {
 				</Section>
 				<Section id="skills" title={t(ui.sections.skills)}>
 					<Skills />
+				</Section>
+				<Section id="projects" title={t(ui.sections.projects)}>
+					<Projects />
 				</Section>
 				<Section id="now" title={t(ui.sections.now)}>
 					<Now />

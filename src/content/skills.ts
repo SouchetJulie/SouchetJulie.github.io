@@ -17,6 +17,7 @@ export const skillTiers: SkillTier[] = [
 			"Node.js",
 			"Shell / Bash",
 			"Git",
+			"Claude Code (agentic engineering)",
 			{ fr: "Documentation technique", en: "Technical writing" },
 		],
 	},
@@ -33,7 +34,6 @@ export const skillTiers: SkillTier[] = [
 			"Docker Compose",
 			"Terraform / Terragrunt",
 			"AWS (EC2, IAM, S3, Secrets Manager, ECR, CloudFormation…)",
-			"SQL",
 		],
 	},
 	{
@@ -52,6 +52,7 @@ export const skillTiers: SkillTier[] = [
 			"Grafana",
 			"Loki",
 			"Prometheus",
+			"SQL",
 		],
 	},
 ];
