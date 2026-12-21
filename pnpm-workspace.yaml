@@ -1,2 +1,10 @@
 allowBuilds:
   lefthook: true
+
+# Supply-chain hardening (pnpm ≥ 10.21).
+# Ignore versions published less than a day ago: most malicious releases
+# are caught and removed within hours. Already pnpm's default, kept explicit.
+minimumReleaseAge: 1440 # minutes
+# Refuse a version whose publishing is less trusted than an earlier one
+# (e.g. published from a laptop after trusted publishing from CI).
+trustPolicy: no-downgrade
