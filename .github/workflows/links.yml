@@ -1,0 +1,30 @@
+name: External links
+
+# External sites come and go: check their links weekly rather than on every
+# pull request, where a flaky site would block unrelated changes.
+# Internal links are checked offline in the CI build job.
+on:
+  schedule:
+    - cron: "42 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  lychee:
+    name: Check external links
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # LinkedIn answers bots with an error code, whatever the page.
+          args: >-
+            --no-progress
+            --exclude 'linkedin\.com'
+            README.md 'src/**/*.ts' 'src/**/*.tsx' index.html
+          fail: true
