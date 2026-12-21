@@ -1,2 +1,16 @@
 allowBuilds:
   lefthook: true
+
+# Supply-chain hardening (pnpm ≥ 10.21).
+# Ignore versions published less than a day ago: most malicious releases
+# are caught and removed within hours. Already pnpm's default, kept explicit.
+minimumReleaseAge: 1440 # minutes
+# Refuse a version whose publishing is less trusted than an earlier one
+# (e.g. published from a laptop after trusted publishing from CI).
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # Publishing moved from GitHub Actions (with provenance) to Google's own
+  # chrome-devtools-npm account (without) at 157.0.8080-0, and has stayed
+  # that way since: a release process change, not a takeover. Checked on
+  # 2026-12-21. Pulled in by Lighthouse CI through puppeteer-core.
+  - chromium-bidi

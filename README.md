@@ -1,6 +1,7 @@
 # souchetjulie.github.io
 
 [![CI/CD](https://github.com/SouchetJulie/SouchetJulie.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/SouchetJulie/SouchetJulie.github.io/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/SouchetJulie/SouchetJulie.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/SouchetJulie/SouchetJulie.github.io)
 
 My portfolio: a static single-page app, bilingual (French / English), deployed to GitHub Pages.
 
@@ -8,17 +9,21 @@ The career section is drawn as a CI pipeline. Each chapter of my career is a sta
 
 ## Stack
 
-| Concern                    | Choice                                                    |
-| -------------------------- | --------------------------------------------------------- |
-| UI                         | React 19, TypeScript, CSS Modules (no UI library)         |
-| Build                      | Vite                                                      |
-| Lint & format              | Biome                                                     |
-| Unit tests                 | Vitest, Testing Library                                   |
-| End-to-end & accessibility | Playwright, axe-core (desktop and mobile, both languages) |
-| Performance & SEO          | Lighthouse CI, with minimum scores enforced               |
-| Git hooks                  | Lefthook                                                  |
-| CI/CD                      | GitHub Actions, deployed to GitHub Pages                  |
-| Dependency updates         | Dependabot                                                |
+| Concern                    | Choice                                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| UI                         | React 19, TypeScript, CSS Modules (no UI library)                                                                  |
+| Build                      | Vite                                                                                                               |
+| Lint & format              | Biome                                                                                                              |
+| Unit tests                 | Vitest, Testing Library, coverage thresholds                                                                       |
+| End-to-end & accessibility | Playwright, axe-core (Chromium, Firefox, WebKit; desktop and mobile; both languages)                               |
+| Performance & SEO          | Lighthouse CI, with minimum scores enforced                                                                        |
+| Dead code                  | Knip                                                                                                               |
+| Links                      | lychee (internal on every build, external weekly)                                                                  |
+| Git hooks                  | Lefthook                                                                                                           |
+| CI/CD                      | GitHub Actions, deployed to GitHub Pages                                                                           |
+| Workflow security          | zizmor, actionlint, actions pinned by commit SHA                                                                   |
+| Code scanning              | CodeQL (JavaScript/TypeScript and Actions)                                                                         |
+| Supply chain               | Dependabot with cooldown, dependency review, pnpm release age, OpenSSF Scorecard, signed build provenance and SBOM |
 
 ## Content is data
 
@@ -36,11 +41,19 @@ On every push to `main` that touches the content, the `Sync profile README` work
 ## Pipeline
 
 ```text
-check (Biome, tsc, Vitest) ─► build ─┬─► e2e (Playwright + axe) ─┬─► deploy (main only)
-                                     └─► Lighthouse ─────────────┘
+check (Biome, tsc, Knip, Vitest + coverage) ─► build (links, SBOM, provenance) ─┬─► e2e (Playwright + axe) ─┬─► deploy (main only)
+                                                                                └─► Lighthouse ─────────────┘
 ```
 
-Pull requests run everything except the deployment.
+Pull requests run everything except the deployment and the attestation, plus a dependency review.
+
+Alongside: CodeQL, zizmor and actionlint on workflow changes, OpenSSF Scorecard and an external link check every week.
+
+The deployed files can be traced back to the commit that built them:
+
+```sh
+gh attestation verify dist/index.html --repo SouchetJulie/SouchetJulie.github.io
+```
 
 ## Local development
 
@@ -53,8 +66,10 @@ pnpm dev                # http://localhost:5173
 pnpm check              # lint & format (CI mode)
 pnpm typecheck
 pnpm test               # unit tests
+pnpm test:coverage      # unit tests with coverage thresholds
+pnpm knip               # unused files, exports and dependencies
 pnpm build && pnpm test:e2e
 pnpm lhci               # Lighthouse, against dist/
 ```
 
-The first end-to-end run needs a browser: `pnpm exec playwright install chromium`.
+The first end-to-end run needs the browsers and their system libraries: `pnpm exec playwright install --with-deps`.
