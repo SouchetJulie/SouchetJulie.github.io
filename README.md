@@ -1,6 +1,6 @@
 # souchetjulie.github.io
 
-[![CI/CD](https://github.com/SouchetJulie/SouchetJulie.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/SouchetJulie/SouchetJulie.github.io/actions/workflows/ci.yml)
+[![CI/CD](https://github.com/SouchetJulie/SouchetJulie.github.io/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SouchetJulie/SouchetJulie.github.io/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/SouchetJulie/SouchetJulie.github.io/badge)](https://scorecard.dev/viewer/?uri=github.com/SouchetJulie/SouchetJulie.github.io)
 
 My portfolio: a static single-page app, bilingual (French / English), deployed to GitHub Pages.
