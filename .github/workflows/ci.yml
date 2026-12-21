@@ -11,15 +11,20 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-permissions:
-  contents: read
+# Nothing by default: each job asks for what it needs.
+permissions: {}
 
 jobs:
   check:
     name: Lint, typecheck & unit tests
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # coverage report comment
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -28,14 +33,41 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm typecheck
-      - run: pnpm test
+      - run: pnpm knip --reporter github-actions
+      - run: pnpm test:coverage
+      - name: Report coverage
+        if: ${{ !cancelled() }}
+        uses: davelosert/vitest-coverage-report-action@v2
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # summary comment
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: on-failure
 
   build:
     name: Build
     needs: check
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # sign attestations
+      attestations: write
+      artifact-metadata: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -43,18 +75,43 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --no-progress --include-fragments
+            --root-dir ${{ github.workspace }}/dist
+            './dist/**/*.html' README.md
+          fail: true
+      - name: Generate the SBOM
+        run: pnpm sbom --sbom-format cyclonedx --sbom-type application --prod --out sbom.cdx.json
+      - name: Attest build provenance and SBOM
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/**
+          sbom-path: sbom.cdx.json
       - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
           retention-days: 7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: sbom.cdx.json
+          retention-days: 90
 
   e2e:
     name: End-to-end & accessibility
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -78,8 +135,12 @@ jobs:
     name: Lighthouse
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -105,7 +166,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       pages: write
-      id-token: write
+      id-token: write # authenticate to GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
