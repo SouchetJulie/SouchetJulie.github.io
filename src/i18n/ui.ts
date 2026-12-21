@@ -9,6 +9,7 @@ export const ui = {
 		about: { fr: "Profil", en: "About" },
 		career: { fr: "Parcours", en: "Career" },
 		skills: { fr: "Compétences", en: "Skills" },
+		projects: { fr: "Projets", en: "Projects" },
 		contact: { fr: "Contact", en: "Contact" },
 	},
 	sections: {
@@ -24,6 +25,7 @@ export const ui = {
 			en: "The same instinct keeps coming back: reduce complexity.",
 		},
 		skills: { fr: "Boîte à outils", en: "Toolbox" },
+		projects: { fr: "Projets perso", en: "Side projects" },
 		now: { fr: "Et maintenant ?", en: "What now?" },
 		learning: { fr: "En ce moment", en: "Currently learning" },
 		seeking: { fr: "Ce que je recherche", en: "What I'm looking for" },
@@ -38,6 +40,18 @@ export const ui = {
 		},
 		stack: { fr: "Technologies", en: "Stack" },
 	},
+	projects: {
+		status: {
+			design: { fr: "conception", en: "design" },
+			"in-progress": { fr: "en développement", en: "in development" },
+			usable: { fr: "utilisable", en: "usable" },
+		},
+		source: { fr: "Voir le code", en: "View the code" },
+		private: {
+			fr: "Dépôt privé pour l'instant",
+			en: "Private repository for now",
+		},
+	},
 	patterns: {
 		problem: { fr: "Problème : ", en: "Problem: " },
 		answer: { fr: "Ma réponse : ", en: "My answer: " },
@@ -49,4 +63,7 @@ export const ui = {
 		},
 		source: { fr: "Code source", en: "Source code" },
 	},
-} satisfies Record<string, Localized | Record<string, Localized>>;
+} satisfies Record<
+	string,
+	Localized | Record<string, Localized | Record<string, Localized>>
+>;

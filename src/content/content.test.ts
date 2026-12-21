@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { patterns, stages } from "./career.ts";
 import { capabilities, learning, profile } from "./profile.ts";
+import { projects } from "./projects.ts";
 import { skillTiers } from "./skills.ts";
 import { type Localized, languages } from "./types.ts";
 
@@ -30,6 +31,7 @@ describe("content", () => {
 		stages,
 		patterns,
 		skillTiers,
+		projects,
 	};
 
 	it("is translated in every language", () => {
@@ -41,7 +43,14 @@ describe("content", () => {
 	});
 
 	it("uses unique ids", () => {
-		for (const list of [capabilities, learning, stages, patterns, skillTiers]) {
+		for (const list of [
+			capabilities,
+			learning,
+			stages,
+			patterns,
+			skillTiers,
+			projects,
+		]) {
 			const ids = list.map((item) => item.id);
 			expect(new Set(ids).size).toBe(ids.length);
 		}

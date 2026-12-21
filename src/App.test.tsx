@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { App } from "./App.tsx";
 import { stages } from "./content/career.ts";
+import { projects } from "./content/projects.ts";
 import { LangProvider } from "./i18n/LangContext.tsx";
 
 const renderApp = (initial: "fr" | "en" = "fr") =>
@@ -32,6 +33,23 @@ describe("App", () => {
 		).toBeInTheDocument();
 		expect(document.documentElement.lang).toBe("en");
 		expect(localStorage.getItem("lang")).toBe("en");
+	});
+});
+
+describe("Projects", () => {
+	it("shows one card per side project, with its status", () => {
+		renderApp("en");
+		const section = screen
+			.getByRole("heading", { level: 2, name: "Side projects" })
+			.closest("section");
+		expect(section).not.toBeNull();
+		const cards = within(section as HTMLElement).getAllByRole("heading", {
+			level: 3,
+		});
+		expect(cards).toHaveLength(projects.length);
+		expect(
+			within(section as HTMLElement).getByText("in development"),
+		).toBeInTheDocument();
 	});
 });
 

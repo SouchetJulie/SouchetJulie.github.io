@@ -70,3 +70,16 @@ export interface Seeking {
 	roles: Localized;
 	conditions: Localized;
 }
+
+export type ProjectStatus = "design" | "in-progress" | "usable";
+
+export interface Project {
+	id: string;
+	/** Plain strings are names, identical in every language. */
+	name: string | Localized;
+	description: Localized;
+	status: ProjectStatus;
+	stack: string[];
+	/** Omitted while the repository is private. */
+	href?: string;
+}

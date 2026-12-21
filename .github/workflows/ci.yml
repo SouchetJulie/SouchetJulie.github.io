@@ -65,7 +65,7 @@ jobs:
         with:
           name: dist
           path: dist
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright install --with-deps
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v7
         if: failure()
