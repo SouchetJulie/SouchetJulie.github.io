@@ -9,20 +9,20 @@ The career section is drawn as a CI pipeline. Each chapter of my career is a sta
 
 ## Stack
 
-| Concern                    | Choice                                                                                                             |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| UI                         | React 19, TypeScript, CSS Modules (no UI library)                                                                  |
-| Build                      | Vite                                                                                                               |
-| Lint & format              | Biome                                                                                                              |
-| Unit tests                 | Vitest, Testing Library, coverage thresholds                                                                       |
-| End-to-end & accessibility | Playwright, axe-core (Chromium, Firefox, WebKit; desktop and mobile; both languages)                               |
-| Performance & SEO          | Lighthouse CI, with minimum scores enforced                                                                        |
-| Dead code                  | Knip                                                                                                               |
-| Links                      | lychee (internal on every build, external weekly)                                                                  |
-| Git hooks                  | Lefthook                                                                                                           |
-| CI/CD                      | GitHub Actions, deployed to GitHub Pages                                                                           |
-| Workflow security          | zizmor, actionlint, actions pinned by commit SHA                                                                   |
-| Code scanning              | CodeQL (JavaScript/TypeScript and Actions)                                                                         |
+| Concern                    | Choice                                                                                                                                                                    |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UI                         | React 19, TypeScript, CSS Modules (no UI library)                                                                                                                         |
+| Build                      | Vite                                                                                                                                                                      |
+| Lint & format              | Biome                                                                                                                                                                     |
+| Unit tests                 | Vitest, Testing Library, coverage thresholds                                                                                                                              |
+| End-to-end & accessibility | Playwright, axe-core (Chromium, Firefox, WebKit; desktop and mobile; both languages)                                                                                      |
+| Performance & SEO          | Lighthouse CI, with minimum scores enforced                                                                                                                               |
+| Dead code                  | Knip                                                                                                                                                                      |
+| Links                      | lychee (internal on every build, external weekly)                                                                                                                         |
+| Git hooks                  | Lefthook                                                                                                                                                                  |
+| CI/CD                      | GitHub Actions, deployed to GitHub Pages                                                                                                                                  |
+| Workflow security          | zizmor, actionlint, actions pinned by commit SHA                                                                                                                          |
+| Code scanning              | CodeQL (JavaScript/TypeScript and Actions)                                                                                                                                |
 | Supply chain               | Dependabot with cooldown (minor and patch updates auto-merged once checks pass), dependency review, pnpm release age, OpenSSF Scorecard, signed build provenance and SBOM |
 
 ## Content is data

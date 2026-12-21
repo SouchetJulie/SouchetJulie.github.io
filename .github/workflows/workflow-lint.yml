@@ -20,10 +20,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The image bundles shellcheck, which also checks every `run:` script.
-      - uses: docker://rhysd/actionlint:1.7.12
-        with:
-          args: -color
+      # A verified release binary rather than the Docker image: images cannot
+      # be allowed by the repository's actions policy, nor pinned by commit.
+      # Not updated by Dependabot: bump VERSION and SHA256 together, from
+      # the release's checksums file.
+      - name: Install actionlint
+        env:
+          VERSION: 1.7.12
+          SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          archive="actionlint_${VERSION}_linux_amd64.tar.gz"
+          curl -fsSL -o "$archive" \
+            "https://github.com/rhysd/actionlint/releases/download/v${VERSION}/${archive}"
+          echo "${SHA256}  ${archive}" | sha256sum --check --strict -
+          tar -xzf "$archive" actionlint
+      # shellcheck, preinstalled on the runner, also checks every `run:` script.
+      - name: Run actionlint
+        run: ./actionlint -color
 
   zizmor:
     name: zizmor
